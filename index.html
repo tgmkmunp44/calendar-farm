@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作日曆 V27｜Supabase 多人連線農場</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作日曆 V28｜正式收成・特殊農作物</title><style>
 :root{font-family:system-ui,'Microsoft JhengHei',sans-serif;color:#30405a;background:#f5f7fb;font-size:clamp(12px,.86vw,14px)}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #e2e7f0;background:#fff;border-radius:8px;padding:6px 9px;color:inherit}button:hover{background:#edf2ff}button:focus-visible,.task:focus-visible,.event:focus-visible{outline:2px solid #6b88e9;outline-offset:2px}.primary{background:#6684e6;color:white;border-color:#6684e6}.primary:hover{background:#5475da}.app{height:100dvh;min-height:475px;display:grid;grid-template-columns:clamp(215px,22vw,285px) minmax(0,1fr)}aside{background:#fff;border-right:1px solid #e4eaf2;padding:clamp(10px,1.35vw,19px);display:flex;flex-direction:column;min-height:0;gap:11px}h1,h2,h3,p{margin:0}.brand{font-size:18px;font-weight:800}.muted{color:#8995a6;font-size:.85em}.sidehead,.row{display:flex;align-items:center;gap:7px}.sidehead{justify-content:space-between}.small{font-size:.85em;padding:4px 7px}.taskarea{flex:1;overflow:auto;min-height:0;scrollbar-width:thin}.group{margin-bottom:14px}.grouphead{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:#607087;font-weight:800;font-size:.91em}.dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--color)}.task{border:1px solid #e4eaf2;border-radius:9px;padding:8px 9px;margin-bottom:5px;background:white;cursor:grab}.task:hover{border-color:#9ab0ed}.task.dragging,.event.dragging{opacity:.45}.task-title{font-weight:750;overflow-wrap:anywhere}.taskfoot{display:flex;align-items:center;gap:4px;margin-top:5px}.taskfoot .count{font-size:.82em;color:#6c7fa9;font-weight:700;margin-right:auto}.task.done{background:#f7f8fb;opacity:.8;cursor:default}.task.done .task-title{text-decoration:line-through}.complete{color:#33896e;border-color:#c7e6da}.collapser{width:100%;text-align:left;color:#708095}.footer{display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid #eef0f5;padding-top:11px}main{display:flex;flex-direction:column;min-width:0;min-height:0;gap:10px;padding:clamp(8px,1.25vw,20px)}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.top h1{font-size:clamp(17px,1.55vw,23px)}.shell{border:1px solid #e2e8f0;background:#fff;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0}.calhead{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:5px}.monthnav{display:flex;align-items:center;gap:5px}.monthnav{border-radius:9px;padding:2px 4px;transition:background-color .15s}.monthnav:hover{background:#eef3ff}.monthnav .monthtitle{cursor:ns-resize;user-select:none}.monthtitle{font-size:clamp(15px,1.3vw,19px);font-weight:800;min-width:111px;text-align:center}.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #e9ecf1;background:#fbfcfe}.weekdays span{text-align:center;padding:6px 2px;color:#8d99a8}.weekdays span.weekend{background:#f5f0ec;color:#b07d68;font-weight:800}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));overflow:auto;flex:1;min-height:0}.day{min-width:0;min-height:48px;padding:4px;border-top:1px solid #e7ecf3;border-right:1px solid #e7ecf3;overflow-y:auto;scrollbar-width:thin}.day:nth-child(7n){border-right:0}.day.weekend{background:#f7f1ec}.day.outside{background:#fafbfd}.day.outside.weekend{background:#f4efec}.day.over{background:#e8efff;outline:2px dashed #8a9fef;outline-offset:-2px}.day-top{display:flex;align-items:center;gap:3px;min-height:21px}.daynum{font-weight:750;border-radius:50%;padding:2px 5px}.day.today .daynum{background:#6484e6;color:white}.day.weekend .daynum{color:#af7c67}.day.today.weekend .daynum{color:white}.att-badges{display:flex;gap:2px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap}.att{font-size:10px;line-height:1;border-radius:4px;padding:3px;background:#fce5dc;color:#b15d46}.att.ot{background:#e3e9ff;color:#576ab7}.event{display:flex;align-items:center;gap:4px;max-width:100%;padding:4px 5px;margin-top:3px;border-left:3px solid var(--c);background:var(--bg);border-radius:5px;cursor:grab;font-weight:650;font-size:.82em}.event .name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.event.finished{opacity:.57}.event .memo{font-size:9px;opacity:.65;margin-left:auto}.stats{background:white;border:1px solid #e3e8f1;border-radius:11px;padding:11px 13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.stats-title{font-weight:800}.statline{display:flex;align-items:center;gap:12px}.statnew{color:#557dc8;font-weight:800}.statold{color:#b47851;font-weight:800}.bar{flex:1;min-width:90px;max-width:400px;height:10px;display:flex;border-radius:100px;overflow:hidden;background:#e9edf4}.bar span{height:100%}.notice{font-size:.77em;color:#8b96a7}.modal-back{position:fixed;inset:0;z-index:20;background:#182b4866;display:none;align-items:center;justify-content:center;padding:12px}.modal-back.show{display:flex}.modal{width:min(470px,100%);max-height:92dvh;overflow-y:auto;background:#fff;border-radius:14px;box-shadow:0 18px 45px #172c4b47;padding:19px}.modal h2{font-size:18px;margin-bottom:11px}.field{margin:10px 0;display:flex;flex-direction:column;gap:5px}.field label{font-weight:700}.field input,.field textarea,.field select{width:100%;padding:8px;border:1px solid #dce4ed;border-radius:7px;background:white}.field textarea{min-height:110px;resize:vertical;line-height:1.5}.buttons{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-top:15px}.hint{color:#8493a8;font-size:.82em;line-height:1.5}.choice{display:flex;gap:7px;flex-wrap:wrap}.choice button.active{background:#e8edfc;border:2px solid #6886e6;color:#3c5cbb;font-weight:800}.category button{padding:9px 11px}.tooltip{position:fixed;display:none;pointer-events:none;z-index:40;max-width:min(340px,calc(100vw - 24px));background:#26344d;color:#fff;border-radius:9px;box-shadow:0 9px 25px #19284244;padding:10px 12px;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.tooltip strong{color:#e2eaff}.tooltip .dim{color:#bbcbe0}.tooltip .meta{color:#ffe0ae}.tooltip .detail{margin-top:5px}.empty{font-size:.84em;color:#a2abba;border:1px dashed #e1e6ec;padding:9px;border-radius:7px}.checkrow{display:flex;gap:7px;align-items:center;cursor:pointer;padding:7px 0}.checkrow input{accent-color:#6884e5}.dayitems{display:flex;flex-direction:column;gap:6px}.dayitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #edf0f4}.dayitem span{overflow-wrap:anywhere}.divider{border:0;border-top:1px solid #eef0f4;margin:12px 0}@media(max-width:850px){.app{grid-template-columns:205px minmax(0,1fr)}main{padding:8px}.day{padding:2px}.event{padding:3px 2px}.stats{gap:8px}}@media(max-width:610px){.app{display:flex;flex-direction:column}.sidebar{max-height:31dvh;flex:none;border-right:0;border-bottom:1px solid #e6eaf2;gap:7px}aside{padding:9px}.taskarea{display:flex;gap:9px;overflow-x:auto}.group{min-width:155px}.task{min-width:155px}.footer{display:none}main{flex:1;min-height:0}.day{min-height:48px}.calendar{min-height:0}.event{font-size:10px}.daynum{font-size:11px}.stats{padding:8px}.notice{display:none}}@media(max-height:670px) and (min-width:611px){.weekdays span{padding:3px}.calhead{padding:5px}.stats{padding:6px 10px}}
 
 /* V9: V5-style project selection, one flat task list */
@@ -223,11 +223,20 @@
 @keyframes farmTapBounce{0%,100%{transform:translateY(0)}33%{transform:translateY(-19px)}60%{transform:translateY(0)}80%{transform:translateY(-7px)}}
 @keyframes farmTapShake{0%,100%{transform:rotate(0)}18%,54%{transform:rotate(-16deg)}36%,72%{transform:rotate(16deg)}}
 @keyframes farmTapSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* V28 正式收成揭曉：不改變既有日曆格布局 */
+.farm-crop-thumb{max-width:100%;max-height:42px;object-fit:contain;vertical-align:middle}
+.farm-reveal-overlay{position:fixed;inset:0;z-index:10001;background:#23282e90;display:grid;place-items:center;padding:16px}
+.farm-reveal-card{display:flex;flex-direction:column;align-items:center;gap:15px;min-width:240px;max-width:92vw;background:#fffdf7;border:1px solid #e3d6c5;box-shadow:0 24px 65px #2226;border-radius:18px;padding:24px;color:#4b443b}
+.farm-reveal-card h3{font-size:20px;margin:0}.farm-reveal-card strong{font-size:19px}
+.farm-reveal-figure{width:128px;height:125px;display:grid;place-items:center;font-size:77px;background:#fbf5e9;border-radius:16px;overflow:hidden}
+.farm-reveal-figure img{max-height:120px;max-width:120px;object-fit:contain}
+.farm-reveal-card button{background:#769f85;border:0;color:white;padding:11px 24px;border-radius:10px;font-weight:700;cursor:pointer}
 </style></head><body>
 <div class="app"><aside class="sidebar"><div><div class="brand">▦ 工作安排日曆</div><div class="muted">拖曳任務即可安排，不用計時</div></div><section class="project-nav"><div class="project-heading">專案</div><div id="projectSelector" class="project-options"></div></section><div class="sidehead"><strong id="taskHeading">任務清單</strong><button id="addTask" class="small primary">＋ 任務</button></div><div class="muted" style="font-size:10px">⠿ 拖曳排序 · 拖任務卡到日曆安排</div><div id="tasks" class="taskarea"></div><section><button id="toggleDone" class="collapser small">▸ 已完成任務（0）</button><div id="doneTasks" style="display:none;max-height:23dvh;overflow:auto"></div></section><div class="footer"><button class="small" id="vendorSettings">⚙ 外包端</button><button class="small" id="backup">備份 JSON</button><button class="small" id="restore">還原</button><input hidden id="restoreInput" type="file" accept=".json,application/json"></div></aside>
 <main><header class="top"><div><h1>我的工作安排</h1><div class="muted">任務拖進日期；點日期標記遲到／加班</div></div><div class="row"><span id="farmOnlineStatus" class="farm-online-status connecting" title="連線狀態">● 雲端連線中</span><button id="farmToggle" class="small farm-toggle" type="button" aria-pressed="true">🌱 隱藏農場</button><button id="tourHelp" class="small tour-help" type="button">？ 新手教學</button><button id="today" class="small">回到本月</button></div></header><section class="shell"><div class="calhead"><span class="muted">點任務編輯詳情與當日內容 · 滑鼠移入查看</span><div class="monthnav" id="monthWheelZone" title="在此區域滾動滑鼠滾輪切換月份（向下：下個月；向上：上個月）" aria-label="月份切換區域，可使用滑鼠滾輪切換月份"><button id="prev" aria-label="上個月">‹</button><span id="month" class="monthtitle"></span><button id="next" aria-label="下個月">›</button></div></div><div class="weekdays"><span class="weekend">日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="weekend">六</span></div><div id="calendar" class="calendar"></div></section><section id="stats" class="stats"></section></main></div>
 
-<!-- V27: Personal work records remain local. Only farming is synced via Supabase. -->
+<!-- V28: Personal work records remain local. Only farming is synced via Supabase. -->
 <div id="farmVeil" class="farm-veil"></div>
 <div id="farmSettingsShade" class="farm-settings-shade" role="presentation"><section class="farm-settings-dialog" role="dialog" aria-modal="true" aria-label="角色設定"><div class="farm-setting-header"><h2>⚙ 角色設定</h2><button id="farmSettingsClose" type="button" aria-label="關閉角色設定">✕</button></div><div id="farmSettingsBody"></div></section></div>
 <button id="farmBasket" class="farm-basket-trigger" type="button" aria-label="打開我的籃子"><span class="farm-basket-icon">🧺</span><span id="farmBasketAvatar" class="farm-basket-avatar" draggable="true">＋</span><span class="basket-label"><span>我的籃子</span><small id="farmBasketHint">建立小農夫</small></span></button>
@@ -381,7 +390,7 @@ render();
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-/* V27: Supabase live farming; work calendar persists locally only. */
+/* V28: Supabase live farming and server-confirmed harvests; work calendar persists locally only. */
 (()=>{
  'use strict';
  const STORE='work-calendar-farm-v16-preview', $=id=>document.getElementById(id);
@@ -411,7 +420,48 @@ render();
  const CLOUD_KEY='sb_publishable_1Aug1J0q6QNKpoA2BBiIzw_nny-3r9g';
  const BUCKET='farm-characters';
  const getGifTypes=()=>['idle','farm','click',...MOODS.map(m=>m.id)];
- const cloud={client:null,user:null,ready:false,profiles:new Map(),placements:new Map(),channel:null,profileTimer:null,retryTimer:null,syncBusy:false,online:new Set(),connecting:false};
+ const BASE_CROPS={
+   carrot:{emoji:'🥕',name:'胡蘿蔔'},strawberry:{emoji:'🍓',name:'草莓'},tomato:{emoji:'🍅',name:'番茄'},
+   pumpkin:{emoji:'🎃',name:'南瓜'},mushroom:{emoji:'🍄',name:'蘑菇'},corn:{emoji:'🌽',name:'玉米'}
+ };
+ const cloud={client:null,user:null,ready:false,profiles:new Map(),placements:new Map(),harvests:[],crops:new Map(),channel:null,profileTimer:null,retryTimer:null,syncBusy:false,online:new Set(),connecting:false,harvesting:false};
+ function cropInfo(record){
+   const key=String(record?.crop_key||'');
+   if(BASE_CROPS[key])return {...BASE_CROPS[key],key};
+   const special=cloud.crops.get(record?.crop_id||key.replace(/^special:/,''));
+   if(special){let url='';if(special.image_path&&cloud.client)url=cloud.client.storage.from('farm-crops').getPublicUrl(special.image_path).data.publicUrl;return {name:special.name,emoji:special.emoji||'✨',url,key};}
+   return {name:'絕版特殊農作物',emoji:'✨',key};
+ }
+ const taiwanDay=()=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value;return `${get('year')}-${get('month')}-${get('day')}`};
+ function canHarvestLocal(){const row=cloud.placements.get(cloud.user?.id);if(!row)return false;const date=taiwanDay();return row.farm_date<date&&row.updated_at&&new Date(row.updated_at).getTime()<new Date(date+'T00:00:00+08:00').getTime()&&!cloud.harvests.some(h=>h.harvested_on===date)};
+ async function collectHarvest(){
+   if(!cloud.ready||cloud.harvesting){notify('農場尚未連線，或正在處理收成');return}
+   const current=cloud.placements.get(cloud.user.id);
+   if(!current){notify('你目前沒有耕種中的農田');return}
+   if(hasFight(current.farm_date)){notify('⚔️ 還有人搶田，不能收成！');return}
+   cloud.harvesting=true;
+   try{
+     const {data,error}=await cloud.client.rpc('farm_harvest');
+     if(error)throw error;
+     if(data){cloud.harvests.unshift(data);cloud.placements.delete(cloud.user.id);syncOwnPosition();}
+     await refreshCloud();
+     const got=cropInfo(data);
+     notify('🎉 收成揭曉：'+got.emoji+' '+got.name+'！');
+     showHarvestReveal(got);
+   }catch(err){console.error('收成失敗',err);notify('收成失敗：'+(err.message||String(err)));await refreshCloud()}
+   finally{cloud.harvesting=false;if(panel.classList.contains('open'))drawPanel()}
+ }
+ function showHarvestReveal(crop){
+   const box=document.createElement('div');box.className='farm-reveal-overlay';
+   const card=document.createElement('div');card.className='farm-reveal-card';
+   const title=document.createElement('h3');title.textContent='🎉 收成成功！';
+   const figure=document.createElement('div');figure.className='farm-reveal-figure';
+   if(crop.url){const img=new Image();img.src=crop.url;img.alt=crop.name;img.onerror=()=>{figure.replaceChildren(document.createTextNode(crop.emoji))};figure.append(img)}else figure.textContent=crop.emoji;
+   const name=document.createElement('strong');name.textContent=crop.name;
+   const close=document.createElement('button');close.type='button';close.textContent='放進背包';close.onclick=()=>box.remove();
+   card.append(title,figure,name,close);box.append(card);box.onclick=e=>{if(e.target===box)box.remove()};document.body.append(box)
+ }
+
  const statusEl=$('farmOnlineStatus');
  function storageWorks(){try{const k='calendar-farm-storage-check';localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch{return false}}
  function updatePresenceStatus(){if(!cloud.ready)return;const size=cloud.online.size;setStatus(size?`● 農場已連線 · ${size} 人在線`:'● 農場已連線 · 正在確認在線人數','')}
@@ -444,21 +494,27 @@ render();
  }
  async function refreshCloud(){
    if(!cloud.client||!cloud.user)return;
-   const [a,b]=await Promise.all([cloud.client.from('farm_profiles').select('user_id,nickname,mood,character_size,character_rotation,position_x,position_y,mood_definitions,click_effect,updated_at'),cloud.client.from('farm_placements').select('user_id,farm_date,updated_at')]);
-   if(a.error||b.error){setStatus('讀取農場失敗（請先執行 V27 SQL）','problem');console.error(a.error||b.error);return}
+   const [a,b,c,h]=await Promise.all([
+     cloud.client.from('farm_profiles').select('user_id,nickname,mood,character_size,character_rotation,position_x,position_y,mood_definitions,click_effect,updated_at'),
+     cloud.client.from('farm_placements').select('user_id,farm_date,updated_at'),
+     cloud.client.from('farm_crops').select('id,name,description,emoji,rarity,weight,image_path,enabled'),
+     cloud.client.from('farm_harvests').select('id,user_id,planting_date,harvested_on,crop_key,crop_id,created_at').eq('user_id',cloud.user.id).order('created_at',{ascending:false}).limit(500)
+   ]);
+   if(a.error||b.error||c.error||h.error){setStatus('讀取農場失敗（請先執行 V28 SQL）','problem');console.error(a.error||b.error||c.error||h.error);return}
    cloud.profiles=new Map((a.data||[]).map(p=>[p.user_id,p]));cloud.placements=new Map((b.data||[]).map(p=>[p.user_id,p]));
+   cloud.crops=new Map((c.data||[]).map(p=>[p.id,p]));cloud.harvests=h.data||[];
    syncOwnPosition();updatePresenceStatus();refreshTiles();if(panel.classList.contains('open'))drawPanel()
  }
  function syncOwnPosition(){farm.placements={};const row=cloud.placements.get(cloud.user?.id);if(row)farm.placements[row.farm_date]={name:farm.name,avatar:farm.avatar};save()}
  async function moveFarmer(date){if(!cloud.ready){notify('尚未連線，請先確認右上角連線狀態');return}
    const old=cloud.placements.get(cloud.user.id)?.farm_date;
    if(old===date){notify('你已經在這格耕種了');return}
-   const {error}=await cloud.client.from('farm_placements').upsert({user_id:cloud.user.id,farm_date:date,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   const {error}=await cloud.client.rpc('farm_move',{p_date:date});
    if(error){notify('移動失敗：'+error.message);return}
-   cloud.placements.set(cloud.user.id,{user_id:cloud.user.id,farm_date:date});syncOwnPosition();refreshTiles();if(panel.classList.contains('open'))drawPanel();
+   cloud.placements.set(cloud.user.id,{user_id:cloud.user.id,farm_date:date,updated_at:new Date().toISOString()});syncOwnPosition();refreshTiles();if(panel.classList.contains('open'))drawPanel();
    notify(hasFight(date)?`⚔️ ${date} 搶田！對方不移走就不能收成。`:(old?`已從 ${old} 移到 ${date}`:`${date} 開始耕種！`))
  }
- async function clearFarmer(){if(!cloud.ready)return;const {error}=await cloud.client.from('farm_placements').delete().eq('user_id',cloud.user.id);if(error){notify('移除失敗：'+error.message);return}cloud.placements.delete(cloud.user.id);syncOwnPosition();refreshTiles();drawPanel();notify('已離開農田')}
+ async function clearFarmer(){if(!cloud.ready)return;const {error}=await cloud.client.rpc('farm_leave');if(error){notify('移除失敗：'+error.message);return}cloud.placements.delete(cloud.user.id);syncOwnPosition();refreshTiles();drawPanel();notify('已離開農田')}
  async function uploadCloudGif(type,file){if(!cloud.ready){notify('雲端未連線，GIF 暫時只儲存在本機');return}
    const path=imgPath(cloud.user.id,type);
    const {error}=await cloud.client.storage.from(BUCKET).upload(path,file,{contentType:'image/gif',upsert:true,cacheControl:'60'});
@@ -504,6 +560,7 @@ render();
      cloud.channel=cloud.client.channel('calendar-farm-v26')
        .on('postgres_changes',{event:'*',schema:'public',table:'farm_profiles'},()=>refreshCloud())
        .on('postgres_changes',{event:'*',schema:'public',table:'farm_placements'},()=>refreshCloud())
+       .on('postgres_changes',{event:'*',schema:'public',table:'farm_harvests'},()=>refreshCloud())
        .on('presence',{event:'sync'},()=>{cloud.online=new Set(Object.keys(cloud.channel.presenceState()));updatePresenceStatus()})
        .on('broadcast',{event:'tap'},({payload})=>{const uid=payload?.uid;if(!uid)return;document.querySelectorAll('.farm-person').forEach(person=>{if(person.dataset.owner===uid)playTapEffect(person,payload.effect)})})
        .subscribe(async state=>{
@@ -595,28 +652,24 @@ render();
    }
  }
  function drawBackpack(){
-   const area=$('farmBackpackContents'), count=$('farmBackpackCount');
+   const area=$('farmBackpackContents'),count=$('farmBackpackCount');
    const totals=new Map();
-   for(const entry of farm.harvests){
-     if(!entry || typeof entry.crop!=='string')continue;
-     const crop=entry.crop.trim();if(!crop)continue;
-     totals.set(crop,(totals.get(crop)||0)+1);
+   for(const record of cloud.harvests){
+     const crop=cropInfo(record),key=crop.key||record.crop_key;
+     if(!totals.has(key))totals.set(key,{...crop,qty:0});
+     totals.get(key).qty++;
    }
-   const total=[...totals.values()].reduce((a,b)=>a+b,0);
-   count.textContent=`${total} 個收成 · ${totals.size} 種作物`;
+   count.textContent=`${cloud.harvests.length} 個正式收成 · ${totals.size} 種作物`;
    area.replaceChildren();
-   if(!totals.size){
-     const empty=document.createElement('div');empty.className='farm-backpack-empty';
-     empty.textContent='🧺 還沒有收成，將角色拖進日期開始耕種吧！';area.appendChild(empty);return;
-   }
-   for(const [crop,qty] of totals){
-     const match=crop.match(/^(\S+)\s*(.*)$/);
+   if(!totals.size){const empty=document.createElement('div');empty.className='farm-backpack-empty';empty.textContent='🧺 還沒有正式收成的農作物，最早耕種隔天可領取。';area.append(empty);return;}
+   for(const crop of totals.values()){
      const el=document.createElement('div');el.className='farm-backpack-slot';
-     const icon=document.createElement('span');icon.className='farm-backpack-icon';icon.textContent=match?.[1]||'🌾';
+     const icon=document.createElement('span');icon.className='farm-backpack-icon';
+     if(crop.url){const img=new Image();img.src=crop.url;img.alt=crop.name;img.className='farm-crop-thumb';img.onerror=()=>{icon.textContent=crop.emoji};icon.append(img)}else icon.textContent=crop.emoji;
      const info=document.createElement('div');info.className='farm-backpack-info';
-     const name=document.createElement('span');name.className='farm-backpack-name';name.textContent=match?.[2]||crop;
-     const amount=document.createElement('span');amount.className='farm-backpack-qty';amount.textContent='× '+qty;
-     info.append(name,amount);el.append(icon,info);area.appendChild(el);
+     const name=document.createElement('span');name.className='farm-backpack-name';name.textContent=crop.name;
+     const amount=document.createElement('span');amount.className='farm-backpack-qty';amount.textContent='× '+crop.qty;
+     info.append(name,amount);el.append(icon,info);area.append(el)
    }
  }
  function refreshTiles(){drawBackpack();calendar.querySelectorAll('.farm-tile').forEach(el=>el.remove());if(farm.visible)applyTiles();basket.style.display=farm.visible?'flex':'none';$('farmToggle').textContent=farm.visible?'🌱 隱藏農場':'🌱 顯示農場';$('farmToggle').classList.toggle('off',!farm.visible);$('farmToggle').setAttribute('aria-pressed',String(farm.visible))}
@@ -636,12 +689,12 @@ render();
     $('farmCreate').onclick=()=>{let name=$('farmNameInput').value.trim();if(!name){notify('先幫你的角色取名字');$('farmNameInput').focus();return}farm.name=name;farm.avatar=chosen;save();queueProfileSync();updateBasket();drawPanel();refreshTiles();notify('角色建立完成！把籃子裡的小人拖到日期上')};
   }else{
     let planted=Object.keys(farm.placements).length;
-    const harvested=farm.harvests.length;
-    body.innerHTML='<div class="farm-avatar-preview"><span id="farmDragAvatar" class="farm-avatar-big" draggable="true" title="拖到日曆日期">🐱</span><div style="min-width:0;flex:1"><div class="farm-name" id="farmMyName"></div><div class="farm-mini">拖到日期開始耕種；再次拖曳會移動原位置</div><button class="small" id="farmEditCharacter" style="margin-top:5px">⚙ 更改角色</button></div></div><div class="farm-mood-area"><div class="farm-mood-caption">今天的情緒</div><div class="farm-mood-choices" id="farmMoodChoices"></div></div><div class="farm-count" id="farmCounter"></div><div id="farmHarvestList"></div><div class="farm-mini" style="margin-top:8px">🌱 角色與情緒會同步給同事；⚔️ 撞田時無法收成。正式收成稍後開放。</div><button class="small" id="farmResetDemo" style="margin-top:9px">離開目前農田</button>';
+    const harvested=cloud.harvests.length;
+    body.innerHTML='<div class="farm-avatar-preview"><span id="farmDragAvatar" class="farm-avatar-big" draggable="true" title="拖到日曆日期">🐱</span><div style="min-width:0;flex:1"><div class="farm-name" id="farmMyName"></div><div class="farm-mini">拖到日期開始耕種；再次拖曳會移動原位置</div><button class="small" id="farmEditCharacter" style="margin-top:5px">⚙ 更改角色</button></div></div><div class="farm-mood-area"><div class="farm-mood-caption">今天的情緒</div><div class="farm-mood-choices" id="farmMoodChoices"></div></div><div class="farm-count" id="farmCounter"></div><div id="farmHarvestList"></div><div class="farm-mini" style="margin-top:8px">🌱 最早隔天可收成；⚔️ 搶田時不能收；每天最多收成一次。</div><button class="small" id="farmResetDemo" style="margin-top:9px">離開目前農田</button>';
     setAvatarContents($('farmDragAvatar'),'idle',farm.avatar);$('farmMyName').textContent=farm.name;
     $('farmCounter').textContent=`目前耕種 ${planted?1:0} 格 · 收成 ${harvested} 次`;
     const harvestList=$('farmHarvestList');
-    for(const [date,p] of Object.entries(farm.placements).sort(([a],[b])=>a.localeCompare(b))){const line=document.createElement('div');line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0;font-size:11px;';const dt=document.createElement('span');dt.textContent=`${date}　${hasFight(date)?'⚔️ 搶田中':'🌱 種植中'}`;line.appendChild(dt);const b=document.createElement('button');b.className='small';b.textContent=hasFight(date)?'⚔️ 搶田中':'收成待開放';b.disabled=true;b.title='連線版的收成需要伺服器驗證，下一階段開放';line.appendChild(b);harvestList.appendChild(line)}
+    for(const [date,p] of Object.entries(farm.placements).sort(([a],[b])=>a.localeCompare(b))){const line=document.createElement('div');line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0;font-size:11px;';const dt=document.createElement('span');dt.textContent=`${date}　${hasFight(date)?'⚔️ 搶田中':'🌱 種植中'}`;line.appendChild(dt);const b=document.createElement('button');b.className='small';const fight=hasFight(date),mature=canHarvestLocal();b.textContent=fight?'⚔️ 搶田中':mature?'🎁 收成':'🌱 等待成熟';b.disabled=fight||!mature||cloud.harvesting;b.title=fight?'同一天有人搶田，必須先分開':mature?'點擊後由雲端決定收成作物':'最早隔天可收成，每人每天一次';b.onclick=collectHarvest;line.appendChild(b);harvestList.appendChild(line)}
     
     $('farmMoodChoices').innerHTML=moodButtonsHTML();wireMoodButtons($('farmMoodChoices'));
     $('farmDragAvatar').addEventListener('dragstart',startFarmDrag);
@@ -780,7 +833,7 @@ render();
    };
    updatePreview();
  }
- function harvest(date){if(hasFight(date)){notify('⚔️ 同一天兩人搶田，雙方都不能收成！');return}const crops=['🥕 胡蘿蔔','🍓 草莓','🍅 番茄','🎃 南瓜','🍄 蘑菇','🌽 玉米'];let seed=[...date].reduce((s,c)=>s+c.charCodeAt(0),0);let crop=crops[(seed+farm.name.length)%crops.length];farm.harvests.push({date,crop});delete farm.placements[date];save();refreshTiles();drawPanel();notify('收成揭曉！'+crop)}
+ // 正式收成僅透過 Supabase farm_harvest()，不能由瀏覽器自行產生獎勵。
  function startFarmDrag(e){
     if(!farm.name){e.preventDefault();panelOpen(true);return}
     if(!cloud.ready){e.preventDefault();notify('請先等農場連線成功');return}
